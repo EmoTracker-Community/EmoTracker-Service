@@ -43,7 +43,7 @@ def main():
         with open(REPOS_FILE) as f:
             new_repos = json.load(f)
 
-    if event == "pull_request_target":
+    if event in ("pull_request", "pull_request_target"):
         base_content = git_show(f"origin/{base_ref}", REPOS_FILE)
         old_repos = json.loads(base_content) if base_content else {}
         changed = {k: v for k, v in new_repos.items()
